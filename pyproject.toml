@@ -1,0 +1,37 @@
+[build-system] #identifies its package building project
+
+requires = ["hatchling"] # we need hatchiling to build our package
+
+build-backend="hatchling.build" #says that hatchling .build manages actual build
+
+
+#Hatchling converts our Python project into distributable packages (like .whl files) so others can install it using pip.
+####################################################################################
+####################################################################################
+
+
+
+
+
+
+####################################################################################
+####################################################################################
+
+
+[project]
+    name ="terminal-rag"   #pip command that appears
+    version="0.1.0"
+    description="A terminal-based RAG assistant for local files"
+    requires-python = ">=3.10"
+
+dependencies =[
+    "typer"    #when "terminal-rag"  is pip installed tyer also gets installed
+]
+
+
+[project.scripts]     ##registers custom executable commands for "terminal_rag" pip
+    tr = "terminal_rag.cli:app"
+
+#tr =terminal command
+#terminal_rag.cli ->path
+#app ->object (entry point like main() for terminal commands)
